@@ -1,0 +1,33 @@
+# Bản đang chạy tại tracnghiemonline.icu103.pro.vn — deploy: npm run deploy
+# (Bản mẫu phát cho người khác nằm ở thư mục ../ThiTracNghiem-Mau)
+name = "thi-trac-nghiem"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+account_id = "e02723d10afe0cba6466b0a3ef955d00"
+
+# Tên miền riêng (zone icu103.pro.vn phải nằm trong tài khoản Cloudflare này)
+routes = [
+  { pattern = "tracnghiemonline.icu103.pro.vn", custom_domain = true }
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Cơ sở dữ liệu: user, bộ đề, câu hỏi, bài thi, bài làm
+# Tạo bằng: npx wrangler d1 create thi_trac_nghiem  -> dán database_id vào dưới
+[[d1_databases]]
+binding = "DB"
+database_name = "thi_trac_nghiem"
+database_id = "3874c303-5504-4ced-8106-f414d3e770e5"
+
+# Lưu file Word gốc của các bộ đề
+# Tạo bằng: npx wrangler r2 bucket create thi-trac-nghiem-files
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "thi-trac-nghiem-files"
+
+# Khóa ký phiên đăng nhập. Trên Cloudflare đặt bằng: npx wrangler secret put JWT_SECRET
+# Khi chạy local đặt trong file .dev.vars
