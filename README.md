@@ -2,9 +2,20 @@
 
 Web app thi trắc nghiệm miễn phí trên **Cloudflare**: upload bộ đề Word (đáp án gạch chân), tạo bài thi, chấm điểm thang 100, bảng xếp hạng Top 10, xuất bài làm Word và kết quả Excel theo đơn vị.
 
-> Bản mẫu để phát cho người khác tự cài (nút Deploy, file cài đặt bấm đúp) nằm ở thư mục `../ThiTracNghiem-Mau`.
+## 🚀 Tự triển khai cho đơn vị của bạn (miễn phí)
 
-Kỹ thuật: React + Vite (giao diện) chạy trên **Cloudflare Workers**, dữ liệu lưu ở **Cloudflare D1** (user, bộ đề, câu hỏi, bài thi, bài làm), file Word gốc của bộ đề lưu ở **Cloudflare R2** (không bắt buộc). Worker tự tạo bảng và khóa bảo mật ở lần chạy đầu.
+**Fork** kho này về GitHub của bạn → tạo dự án **Cloudflare Pages** nối với kho fork → gắn D1 (`DB`) và R2 (`FILES`) →
+mở app, **người đầu tiên tạo tài khoản Quản trị viên**.
+
+👉 Xem từng bước: **[HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md)**
+
+| Cài đặt Pages | Giá trị |
+|---|---|
+| Build command | `npm run build:pages` |
+| Build output directory | `dist` |
+| Bindings | D1 → `DB` (bắt buộc), R2 → `FILES` (không bắt buộc) |
+
+Kỹ thuật: React + Vite (giao diện) chạy trên **Cloudflare Pages** (API ở `dist/_worker.js`), dữ liệu lưu ở **Cloudflare D1** (user, bộ đề, câu hỏi, bài thi, bài làm), file Word gốc của bộ đề lưu ở **Cloudflare R2** (không bắt buộc). Worker tự tạo bảng và khóa bảo mật ở lần chạy đầu.
 
 ## Chức năng
 

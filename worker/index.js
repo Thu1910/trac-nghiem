@@ -554,6 +554,9 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+    if (!env.DB) {
+      return json({ error: 'Chưa gắn cơ sở dữ liệu D1. Trên Cloudflare vào dự án > Settings > Bindings, thêm D1 database với tên biến DB, rồi triển khai lại (Retry deployment).' }, 500);
+    }
     for (const r of routes) {
       if (r.method !== req.method) continue;
       const m = url.pathname.match(r.re);

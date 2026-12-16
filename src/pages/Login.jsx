@@ -12,7 +12,7 @@ export default function Login({ onLogin }) {
   const [info, setInfo] = useState(null);
 
   useEffect(() => {
-    api('/auth/setup-status').then((r) => r.needsSetup && setMode('setup')).catch(() => {});
+    api('/auth/setup-status').then((r) => r.needsSetup && setMode('setup')).catch((er) => setError(er.message));
     api('/units').then(setUnits).catch(() => {});
   }, []);
 
