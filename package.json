@@ -8,7 +8,8 @@
     "dev:api": "wrangler dev --port 8787",
     "build": "vite build",
     "build:pages": "vite build && node scripts/build-pages.mjs",
-    "deploy": "vite build && wrangler deploy",
+    "deploy": "node scripts/deploy-nhac.mjs",
+    "deploy:worker": "vite build && wrangler deploy",
     "make:template": "node scripts/make-template.mjs"
   },
   "dependencies": {
